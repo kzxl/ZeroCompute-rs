@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+
+members = [
+    "crates/zero-compute",
+    "crates/zero-tensor",
+    "crates/zero-tinyai",
+    "crates/zero-dsp",
+    "crates/zero-compute-ffi",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Phong Vo <phong.vo@zerouniverse.io>", "ZeroUniverse Team"]
+license = "MIT"
+repository = "https://github.com/kzxl/ZeroCompute-rs"
+categories = ["science", "algorithms", "no-std"]
+
+[workspace.dependencies]
+zero-core = { git = "https://github.com/kzxl/ZeroCore-rs.git", tag = "v0.1.0", default-features = false }
+zero-simd = { git = "https://github.com/kzxl/ZeroCore-rs.git", tag = "v0.1.0", default-features = false }
+zero-graphics-ffi = { git = "https://github.com/kzxl/ZeroMedia-rs.git", tag = "v0.1.0" }
+
+zero-compute = { path = "crates/zero-compute", default-features = false }
+zero-tensor = { path = "crates/zero-tensor", default-features = false }
+zero-dsp = { path = "crates/zero-dsp", default-features = false }
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = 0
